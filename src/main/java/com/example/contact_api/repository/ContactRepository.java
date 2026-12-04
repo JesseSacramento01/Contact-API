@@ -1,19 +1,14 @@
 package com.example.contact_api.repository;
 
 import com.example.contact_api.data.Contact;
+import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
 import java.util.Optional;
 
-public interface ContactRepository {
+public interface ContactRepository extends JpaRepository<Contact, Long> {
 
-        List<Contact> findAll();
+        boolean ExistsByEmailIgnoreCase(String email);
 
-        Optional<Contact> findById(Long id);
-
-        Contact save(Contact contact);
-
-        boolean deleteById(Long id);
-
-        Optional<Contact> findByEmail(String email);
+        boolean existsByEmailIgnoreCaseAndIdNot(String email, Long id);
     }
