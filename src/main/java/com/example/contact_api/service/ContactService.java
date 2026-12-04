@@ -41,7 +41,12 @@ public class ContactService {
 
     public ContactResponse create(ContactRequest request) {
 
-        validateEmailIsUnique(request);
+
+        if (repository.existsByEmailIgnoreCase(request.getEmail().trim())) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "A contact with this email already exists");
+        }
 
         Contact contact = new Contact(
                 request.getName(),
@@ -62,7 +67,16 @@ public class ContactService {
             );
         }
 
-        validateEmailIsUnique(request); // will validate if the email is not duplicated
+        if (repository.existsByEmailIgnoreCaseAndIdNot(
+                request.getEmail().trim(), id)) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "A contact with this email already exists"
+            );
+        }
+
+        // will validate if the email is not duplicated
 
 
         Contact updated = new Contact(
@@ -76,12 +90,15 @@ public class ContactService {
     }
 
     public void delete(Long id) {
-        if (!repository.deleteById(id)) {
+
+        if (!repository.existsById(id)) {
             throw new ResponseStatusException(
                     HttpStatus.NOT_FOUND,
                     "Contact not found: " + id
             );
         }
+
+        repository.deleteById(id);
     }
 
     private ContactResponse toResponse(Contact contact) {
@@ -91,15 +108,5 @@ public class ContactService {
                 contact.getEmail(),
                 contact.getPhone()
         );
-    }
-
-    public void validateEmailIsUnique(ContactRequest request){
-
-        if ( repository.findByEmail(request.getEmail()).isPresent()) {
-            throw new ResponseStatusException(
-                    HttpStatus.CONFLICT,
-                    "A contact with this email already exists"
-            );
-        }
     }
 }

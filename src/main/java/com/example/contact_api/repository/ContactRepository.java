@@ -8,7 +8,7 @@ import java.util.Optional;
 
 public interface ContactRepository extends JpaRepository<Contact, Long> {
 
-        boolean ExistsByEmailIgnoreCase(String email);
+        boolean existsByEmailIgnoreCase(String email);
 
         boolean existsByEmailIgnoreCaseAndIdNot(String email, Long id);
     }
