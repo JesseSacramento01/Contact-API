@@ -24,7 +24,7 @@ A REST API for managing contacts (create, read, update, delete), built with Spri
 ## Getting Started
 
 1. Clone the repository:
-   ```bash
+   ```
    git clone https://github.com/<your-user>/<your-repo>.git
    cd <your-repo>
    ```
